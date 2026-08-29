@@ -6,6 +6,28 @@ The system studies your uploaded documents, builds a knowledge graph of claims a
 
 ---
 
+## Screenshots
+
+### Sign in / Landing
+![Landing page](UI%20Screenshots/landing.png)
+
+### Upload Sources
+![Knowledge ingestion](UI%20Screenshots/knowledge%20ingestion.png)
+
+### Interview Plan
+![Interview plan](UI%20Screenshots/plan.png)
+
+### Live Viva — Questions
+![Questions page](UI%20Screenshots/questions%20page.png)
+
+### Transcript
+![Transcript](UI%20Screenshots/transcript.png)
+
+### Evaluation Report
+![Evaluation](UI%20Screenshots/eval.png)
+
+---
+
 ## Table of Contents
 
 - [How It Works](#how-it-works)
