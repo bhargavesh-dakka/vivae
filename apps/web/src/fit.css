@@ -1,23 +1,22 @@
 /* ═══════════════════════════════════════════════
    fit.css — viewport-locked layout (no page scroll)
-   Every page fits inside 100svh exactly.
-   Panels scroll internally when content overflows.
+   Viva page fits inside 100svh exactly.
+   All other pages scroll normally.
    ═══════════════════════════════════════════════ */
 
 html, body, #root {
   height: 100%;
-  overflow: hidden;
 }
 
 body { min-height: 100svh; }
 
-/* App shell is an exact viewport grid */
+/* App shell is a viewport grid */
 .app-shell {
   height: 100svh;
   min-height: 0;
-  overflow: hidden;
   display: grid;
   grid-template-rows: auto auto 1fr auto;
+  overflow-y: auto; /* allow page scroll by default */
 }
 
 /* Login shell can scroll (tall form) */
@@ -30,39 +29,48 @@ body { min-height: 100svh; }
 }
 .login-grid {
   min-height: 0;
-  overflow: hidden;
   padding: clamp(16px, 3vh, 32px) 0;
   align-content: center;
 }
 
-/* Content frame fills the 1fr row exactly */
+/* Content frame — scrollable by default */
 .content-frame {
   min-height: 0;
-  overflow: hidden;
+  overflow-y: auto;
   display: grid;
+  align-items: start; /* don't stretch children to fill height on non-viva pages */
+}
+
+/* ── Viva page: lock everything to viewport, no scroll ── */
+.app-shell:has(.viva-layout) {
+  overflow: hidden;
+}
+.app-shell:has(.viva-layout) .content-frame {
+  overflow: hidden;
   align-items: stretch;
 }
 
-/* All layout wrappers fill content-frame */
+/* All layout wrappers */
 .split-layout,
 .viva-layout,
 .prep-grid,
 .evaluation-grid,
 .transcript-panel {
-  height: 100%;
   min-height: 0;
 }
+
+/* Viva layout fills the frame exactly */
+.viva-layout { height: 100%; }
 
 /* Panels never overflow their grid cell */
 .panel, .rail, .score-card { min-height: 0; }
 
-/* ── Only transcript body scrolls; all other panels must fit ── */
+/* Only transcript body scrolls */
 .transcript-body {
   height: calc(100% - 44px);
   overflow-y: auto;
 }
 .question-panel { overflow: hidden; position: relative; }
-.evidence-card  { min-height: 0; }
 
 /* File list bounded */
 .file-list {
@@ -76,23 +84,17 @@ body { min-height: 100svh; }
   overflow: hidden;
 }
 
-/* Evaluation layout */
-.evaluation-grid { grid-template-rows: minmax(0, 1fr) auto; }
-
-/* Viva: question panel fills row */
-.viva-layout { grid-template-rows: minmax(0, 1fr); }
-
 /* ── Tablet (≤850px): let page scroll, stack columns ── */
 @media (max-width: 850px) {
-  html, body, #root { height: auto; overflow: auto; }
   .app-shell { height: auto; min-height: 100svh; overflow-y: auto; }
+  .app-shell:has(.viva-layout) { overflow: auto; }
   .content-frame { overflow: visible; }
+  .app-shell:has(.viva-layout) .content-frame { overflow: visible; }
   .split-layout, .viva-layout, .prep-grid,
-  .evaluation-grid, .transcript-panel { height: auto; min-height: 0; }
+  .evaluation-grid, .transcript-panel { height: auto; }
   .source-panel, .plan-panel, .status-panel,
   .question-panel, .evidence-card { overflow: visible; }
   .rail, .viva-rail { display: none; }
-  .login-grid { overflow: visible; }
 }
 
 /* ── Mobile (≤560px) ── */

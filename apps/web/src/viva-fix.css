@@ -1,13 +1,13 @@
 /* ── Viva page: everything fits in one screen, no page scroll ── */
 
-/* Give the content frame the remaining viewport height */
-.content-frame {
-  padding: 25px 0;
+/* Only constrain height when the viva layout is inside the frame */
+.content-frame:has(.viva-layout) {
   height: calc(100vh - 220px);
   min-height: 0 !important;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
+  overflow: hidden;
 }
 
 /* Grid fills the frame */
@@ -122,7 +122,7 @@
   .viva-layout {
     grid-template-columns: 1fr;
   }
-  .content-frame {
+  .content-frame:has(.viva-layout) {
     height: auto;
     min-height: calc(100vh - 220px) !important;
   }

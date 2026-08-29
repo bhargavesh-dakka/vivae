@@ -248,3 +248,28 @@ select:focus { border-color: var(--lime); outline: none; }
   .question-panel { min-height: 0; }
   .viva-controls { left: 14px; right: 14px; }
 }
+
+/* ── Custom scrollbar — blends with dark theme ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #2b4938;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3d5f49;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2b4938 transparent;
+}
