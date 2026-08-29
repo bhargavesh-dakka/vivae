@@ -1,0 +1,105 @@
+/* ═══════════════════════════════════════════════
+   fit.css — viewport-locked layout (no page scroll)
+   Every page fits inside 100svh exactly.
+   Panels scroll internally when content overflows.
+   ═══════════════════════════════════════════════ */
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+}
+
+body { min-height: 100svh; }
+
+/* App shell is an exact viewport grid */
+.app-shell {
+  height: 100svh;
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+}
+
+/* Login shell can scroll (tall form) */
+.login-shell {
+  height: 100svh;
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+.login-grid {
+  min-height: 0;
+  overflow: hidden;
+  padding: clamp(16px, 3vh, 32px) 0;
+  align-content: center;
+}
+
+/* Content frame fills the 1fr row exactly */
+.content-frame {
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  align-items: stretch;
+}
+
+/* All layout wrappers fill content-frame */
+.split-layout,
+.viva-layout,
+.prep-grid,
+.evaluation-grid,
+.transcript-panel {
+  height: 100%;
+  min-height: 0;
+}
+
+/* Panels never overflow their grid cell */
+.panel, .rail, .score-card { min-height: 0; }
+
+/* ── Only transcript body scrolls; all other panels must fit ── */
+.transcript-body {
+  height: calc(100% - 44px);
+  overflow-y: auto;
+}
+.question-panel { overflow: hidden; position: relative; }
+.evidence-card  { min-height: 0; }
+
+/* File list bounded */
+.file-list {
+  max-height: clamp(52px, 8vh, 90px);
+  overflow-y: auto;
+}
+
+/* Knowledge summary box */
+.knowledge-box p {
+  max-height: clamp(80px, 11vh, 140px);
+  overflow: hidden;
+}
+
+/* Evaluation layout */
+.evaluation-grid { grid-template-rows: minmax(0, 1fr) auto; }
+
+/* Viva: question panel fills row */
+.viva-layout { grid-template-rows: minmax(0, 1fr); }
+
+/* ── Tablet (≤850px): let page scroll, stack columns ── */
+@media (max-width: 850px) {
+  html, body, #root { height: auto; overflow: auto; }
+  .app-shell { height: auto; min-height: 100svh; overflow-y: auto; }
+  .content-frame { overflow: visible; }
+  .split-layout, .viva-layout, .prep-grid,
+  .evaluation-grid, .transcript-panel { height: auto; min-height: 0; }
+  .source-panel, .plan-panel, .status-panel,
+  .question-panel, .evidence-card { overflow: visible; }
+  .rail, .viva-rail { display: none; }
+  .login-grid { overflow: visible; }
+}
+
+/* ── Mobile (≤560px) ── */
+@media (max-width: 560px) {
+  .app-shell { height: auto; min-height: 100svh; overflow-y: auto; }
+  .content-frame { overflow: visible; }
+  .source-panel, .plan-panel, .status-panel, .question-panel { max-height: none; }
+  .transcript-panel { height: auto; }
+  .app-footer > span { display: none; }
+}

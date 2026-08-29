@@ -1,0 +1,146 @@
+/* ── Viva page: everything fits in one screen, no page scroll ── */
+
+/* Give the content frame the remaining viewport height */
+.content-frame {
+  padding: 25px 0;
+  height: calc(100vh - 220px);
+  min-height: 0 !important;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+/* Grid fills the frame */
+.viva-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 16px;
+  max-width: 1080px;
+  width: 100%;
+  margin: 0 auto;
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+/* Sidebar fills height */
+.viva-rail {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Panel is a flex column that fills available height */
+.question-panel {
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 20px !important;
+  gap: 0 !important;
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Header row — fixed height */
+.question-panel .panel-title {
+  flex: 0 0 auto;
+  margin-bottom: 16px;
+}
+
+/* Avatar + text row — grows to fill remaining space */
+.question-content {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  flex: 1 1 0;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* Avatar — fixed size, never shrinks */
+.examiner-avatar {
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+}
+
+/* Text column — fills remaining width, scrollable if needed */
+.question-text-area {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.question-text-area::-webkit-scrollbar { width: 4px; }
+.question-text-area::-webkit-scrollbar-track { background: transparent; }
+.question-text-area::-webkit-scrollbar-thumb { background: #3d5d47; border-radius: 2px; }
+
+/* Label above question */
+.question-label {
+  flex-shrink: 0;
+  margin: 0 !important;
+}
+
+/* The question itself — plain text, readable size */
+.question-text {
+  font-size: 17px !important;
+  line-height: 1.6 !important;
+  font-weight: 400 !important;
+  margin: 0 !important;
+  letter-spacing: 0 !important;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  white-space: normal !important;
+  color: var(--ink);
+}
+
+/* Bottom controls — fixed, never shrink */
+.audio-button {
+  flex: 0 0 auto !important;
+  margin-top: 12px !important;
+}
+
+.viva-controls {
+  flex: 0 0 auto !important;
+  margin-top: 12px !important;
+  padding-top: 12px !important;
+}
+
+.quiet-button {
+  flex: 0 0 auto !important;
+  margin-top: 8px !important;
+}
+
+/* ── Responsive ── */
+@media (max-width: 850px) {
+  .viva-layout {
+    grid-template-columns: 1fr;
+  }
+  .content-frame {
+    height: auto;
+    min-height: calc(100vh - 220px) !important;
+  }
+  .question-content {
+    flex-direction: row;
+  }
+}
+
+@media (max-height: 700px) {
+  .question-text {
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+  }
+  .question-panel .panel-title {
+    margin-bottom: 10px;
+  }
+  .viva-controls {
+    margin-top: 8px !important;
+    padding-top: 8px !important;
+  }
+}

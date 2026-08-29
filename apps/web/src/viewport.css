@@ -1,0 +1,180 @@
+/* ══════════════════════════════════════════════
+   viewport.css — compact overrides for desktop
+   Goal: every page fits 100svh with no scrollbar
+   ══════════════════════════════════════════════ */
+
+/* Shell grid rows — tight but readable */
+.app-shell {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  grid-template-rows: 36px auto minmax(0, 1fr) 30px;
+}
+.app-header { min-height: 36px; }
+
+/* ── Hero section: compact by default ── */
+.page-intro {
+  padding: 14px 0 10px;
+  border-bottom: 1px solid var(--line);
+}
+.page-intro h1 {
+  font-size: clamp(24px, 3.4vw, 48px);
+  line-height: 0.94;
+}
+.intro-copy {
+  margin-top: 6px;
+  font-size: 12px;
+  max-width: 560px;
+}
+.eyebrow { margin-bottom: 8px; }
+.page-counter strong { font-size: 40px; }
+
+/* Content frame */
+.content-frame { padding: 10px 0 4px; }
+
+/* Source panel */
+.split-layout {
+  max-width: 980px;
+  grid-template-columns: clamp(190px, 21%, 270px) minmax(0, 1fr);
+  gap: 14px;
+}
+.source-panel, .rail { height: 100%; }
+.source-panel  { padding: 12px; }
+.rail          { padding: 14px; }
+.rail label    { margin: 12px 0; }
+.rail-note     { margin-top: 16px; padding-top: 12px; }
+.source-url    { margin: 8px 0; }
+.dropzone      { padding: 10px 12px; min-height: 64px; gap: 5px; }
+.dropzone strong { font-size: 13px; }
+.dropzone span, .dropzone small { font-size: 11px; }
+.file-list     { max-height: 48px; margin: 6px 0; }
+.source-panel > .lime-button { margin-top: 8px; }
+
+/* Prep */
+.prep-grid     { max-width: 980px; gap: 14px; }
+.status-panel, .plan-panel { padding: 14px; }
+.status-item   { margin-top: 14px; }
+.knowledge-box { margin: 12px 0; }
+.knowledge-box p { margin-bottom: 6px; }
+.plan-panel .lime-button { margin-top: 8px; }
+
+/* ── Viva — must fit in a single viewport ── */
+.viva-layout   { max-width: 1100px; gap: 14px; }
+.question-panel {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.examiner-avatar { margin: 10px 0 8px; width: 48px; height: 48px; }
+.question-label  { margin-bottom: 6px; }
+.question-panel h2 {
+  font-size: clamp(18px, 2.4vw, 32px);
+  line-height: 1.15;
+  margin-bottom: 8px;
+  flex-shrink: 1;
+  overflow: hidden;
+}
+.audio-button { margin-top: 6px; padding: 7px 10px; }
+.viva-controls {
+  padding-top: 10px;
+  margin-top: 12px;
+}
+.record-button { padding: 10px; }
+.quiet-button { margin-top: 8px; padding: 6px 10px; font-size: 11px; }
+
+/* Transcript */
+.transcript-panel { padding: 14px; max-width: 880px; }
+.transcript-turn  { margin: 10px 0; padding-bottom: 8px; }
+.transcript-turn p { margin: 5px 0; font-size: 14px; }
+
+/* Evaluation */
+.evaluation-grid { max-width: 1100px; gap: 14px; }
+.score-card { padding: 16px; }
+.score-card > strong { margin: 16px 0 6px; font-size: 64px; }
+.score-row  { margin: 12px 0; }
+.evidence-card { padding: 14px; }
+.evidence-card p { padding: 8px 0; margin: 0; }
+
+/* Footer */
+.app-footer { min-height: 30px; }
+
+/* ── Short screens (≤700px tall) ── */
+@media (max-height: 700px) and (min-width: 561px) {
+  .page-intro { padding: 6px 0; }
+  .page-intro h1 { font-size: clamp(20px, 2.6vw, 34px); }
+  .intro-copy { display: none; }
+  .page-counter strong { font-size: 32px; }
+  .content-frame { padding: 4px 0 2px; }
+
+  /* Viva compact */
+  .examiner-avatar { margin: 4px 0; width: 36px; height: 36px; }
+  .question-label { font-size: 9px; margin-bottom: 4px; }
+  .question-panel h2 { font-size: clamp(16px, 2.2vw, 26px); margin-bottom: 4px; }
+  .audio-button { margin-top: 4px; padding: 5px 8px; font-size: 12px; }
+  .viva-controls { margin-top: 8px; padding-top: 8px; }
+  .record-button { padding: 8px; font-size: 13px; }
+  .quiet-button { margin-top: 6px; padding: 4px 8px; font-size: 10px; }
+
+  /* Other pages compact */
+  .status-item { margin-top: 8px; }
+  .score-card > strong { font-size: 48px; margin: 8px 0 4px; }
+  .score-row { margin: 7px 0; }
+  .rail-note { margin-top: 10px; }
+  .dropzone { padding: 8px 10px; min-height: 52px; }
+  .dropzone span, .dropzone small { display: none; }
+  .file-list { max-height: 36px; }
+  .knowledge-box p { max-height: 60px; }
+}
+
+/* ── Very short screens (≤585px tall) ── */
+@media (max-height: 585px) and (min-width: 561px) {
+  .app-shell { padding-top: 6px; padding-bottom: 4px; grid-template-rows: 32px auto minmax(0, 1fr) 26px; }
+  .page-intro { padding: 4px 0; }
+  .page-intro h1 { font-size: 20px; }
+  .eyebrow { margin-bottom: 4px; font-size: 9px; }
+  .page-counter { display: none; }
+  .content-frame { padding: 2px 0; }
+
+  .examiner-avatar { display: none; }
+  .question-label { margin-bottom: 2px; }
+  .question-panel { padding: 10px; }
+  .question-panel h2 { font-size: clamp(15px, 2vw, 22px); margin-bottom: 4px; }
+  .audio-button { padding: 4px 6px; font-size: 11px; }
+  .viva-controls { margin-top: 6px; padding-top: 6px; }
+  .quiet-button { margin-top: 4px; }
+
+  .app-footer { min-height: 26px; }
+}
+
+/* ── Normal height screens (850px+) ── */
+@media (min-height: 850px) {
+  .page-intro { padding: 22px 0 16px; }
+  .page-intro h1 { font-size: clamp(32px, 4.2vw, 58px); }
+  .intro-copy { display: block; margin-top: 10px; font-size: 14px; }
+  .content-frame { padding: 14px 0 8px; }
+  .examiner-avatar { margin: 20px 0 14px; }
+  .viva-controls { margin-top: auto; }
+  .quiet-button { margin-top: 12px; }
+  .dropzone { padding: 22px 18px; min-height: 110px; }
+}
+
+/* ── Tablet (≤850px wide) ── */
+@media (max-width: 850px) {
+  .step-nav button { padding-inline: 6px; }
+  .content-frame { padding-top: 10px; }
+  .split-layout { grid-template-columns: 1fr; }
+  .rail { display: none; }
+  .source-panel { height: auto; }
+}
+
+/* ── Mobile (≤560px) ── */
+@media (max-width: 560px) {
+  .app-shell { padding: 8px 14px; grid-template-rows: auto auto 1fr 28px; }
+  .page-intro { padding: 14px 0 10px; }
+  .page-intro h1 { font-size: 34px; }
+  .content-frame { padding: 8px 0; }
+  .step-nav button { padding-inline: 4px; font-size: 9px; }
+  .app-footer { min-height: 28px; }
+  .viva-controls { left: 12px; right: 12px; }
+  .evidence-card { grid-column: auto; }
+}

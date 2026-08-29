@@ -1,0 +1,113 @@
+/* ══════════════════════════════════════════════
+   scale.css — fluid sizing without scale hacks
+   Uses clamp() so layout adapts to viewport width.
+   Heights are handled by viewport.css instead.
+   ══════════════════════════════════════════════ */
+
+/* Shell horizontal padding */
+.app-shell, .login-shell {
+  max-width: 1440px;
+  padding-left: clamp(16px, 3.2vw, 52px);
+  padding-right: clamp(16px, 3.2vw, 52px);
+}
+
+/* Header */
+.app-header  { font-size: 10px; }
+.brand-mark  { width: 26px; height: 26px; }
+.step-nav button { height: 36px; padding-inline: 12px; font-size: 10px; }
+.header-user { font-size: 10px; }
+
+/* Hero type — width-responsive only, heights in viewport.css */
+.page-intro h1 { font-size: clamp(26px, 3.6vw, 56px); }
+.intro-copy    { font-size: clamp(12px, 1.1vw, 14px); }
+.page-counter strong { font-size: clamp(36px, 4.5vw, 54px); }
+
+/* Layout grids */
+.split-layout {
+  max-width: 1000px;
+  grid-template-columns: clamp(190px, 21%, 275px) minmax(0, 1fr);
+  gap: clamp(10px, 1.4vw, 18px);
+}
+.prep-grid     { max-width: 1000px; gap: clamp(10px, 1.4vw, 18px); }
+.viva-layout   { max-width: 1120px; gap: clamp(10px, 1.4vw, 18px); }
+.evaluation-grid { max-width: 1120px; gap: clamp(10px, 1.4vw, 18px); }
+
+/* Panel shadows */
+.panel, .rail, .score-card { box-shadow: 0 6px 24px #01060316; }
+
+/* Panel label sizes */
+.panel-title, .rail-title,
+.viva-rail > span, .time-block > span,
+.focus-block > span, .score-card > span {
+  font-size: 10px; font-weight: 500;
+}
+
+/* Panel padding */
+.source-panel, .rail, .plan-panel, .status-panel,
+.question-panel, .breakdown, .evidence-card,
+.transcript-panel { padding: clamp(12px, 1.6vw, 20px); }
+
+/* Inputs */
+.rail input, .source-url input,
+.login-card input[type=email],
+.login-card input[type=password] {
+  border-color: #2e4e3c;
+  border-radius: 6px;
+  min-height: 38px;
+}
+
+/* Dropzone */
+.dropzone {
+  min-height: clamp(68px, 10vh, 120px);
+  padding: clamp(12px, 1.8vw, 22px);
+  border-radius: 6px;
+  border-color: #4a6a56;
+}
+
+/* File list */
+.file-list { max-height: clamp(48px, 7vh, 80px); }
+
+/* Buttons */
+.lime-button { min-height: 36px; padding: 9px 13px; font-size: 12px; }
+
+/* Status items */
+.status-item { margin-top: clamp(10px, 1.6vh, 18px); }
+.status-item strong { font-size: 12px; }
+.knowledge-box p { font-size: 12px; }
+
+/* Viva */
+.examiner-avatar { width: clamp(44px, 6vh, 66px); height: clamp(44px, 6vh, 66px); }
+.question-panel h2 { font-size: clamp(18px, 2.4vw, 38px); }
+.record-button { min-height: 42px; font-size: 12px; }
+.quiet-button  { font-size: 11px; }
+
+/* Transcript */
+.transcript-turn p { font-size: clamp(12px, 1vw, 14px); }
+
+/* Evaluation */
+.score-card > strong { font-size: clamp(48px, 6vw, 76px); }
+.score-row { font-size: 11px; }
+.evidence-card p { font-size: 12px; }
+
+/* Footer */
+.app-footer { font-size: 10px; min-height: 30px; }
+.app-footer button { min-height: 28px; padding: 5px 10px; font-size: 10px; }
+
+/* Login */
+.login-grid  { max-width: 1080px; }
+.login-card  { padding: clamp(16px, 2.2vw, 26px); }
+.login-copy h1 { font-size: clamp(38px, 5.5vw, 80px); }
+
+/* Tablet */
+@media (max-width: 850px) {
+  .step-nav button { padding-inline: 8px; }
+  .split-layout, .prep-grid, .viva-layout, .evaluation-grid { gap: 10px; }
+}
+
+/* Mobile */
+@media (max-width: 560px) {
+  .app-shell, .login-shell { padding-inline: 14px; }
+  .page-intro h1 { font-size: 32px; }
+  .step-nav button { padding-inline: 5px; font-size: 9px; }
+  .intro-copy { font-size: 12px; }
+}

@@ -1,0 +1,250 @@
+/* ── Design tokens ── */
+:root {
+  --space-1: 8px; --space-2: 12px; --space-3: 16px; --space-4: 24px; --space-5: 32px;
+  --radius: 6px;
+  --panel-border: #253f30;
+  --panel-bg: #101e17;
+  --panel-bg-deep: #0a1510;
+  --text: #edf4e9;
+  --muted: #8fa494;
+  --lime: #c9f567;
+  --orange: #f2a266;
+  --transition: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Auth error toast ── */
+.auth-error {
+  position: fixed; left: 50%; bottom: 28px;
+  transform: translateX(-50%);
+  color: var(--orange); font: 11px 'DM Mono', monospace; z-index: 5;
+  animation: fadeUp 0.3s ease;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateX(-50%) translateY(8px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* ── Global reset overrides ── */
+* { letter-spacing: 0 !important; box-sizing: border-box; }
+
+/* ── Shell ── */
+.app-shell {
+  max-width: 1440px;
+  padding: clamp(12px,2vh,20px) clamp(16px,3.5vw,56px);
+  grid-template-rows: 38px auto minmax(0,1fr) 36px;
+}
+
+/* ── Header ── */
+.app-header { min-height: 38px; }
+.brand { font-weight: 600; }
+.brand-mark { width: 28px; height: 28px; }
+.step-nav { gap: 4px; }
+.step-nav button { height: 38px; padding: 0 14px; font-size: 10px; transition: color var(--transition); }
+.step-nav button.active { font-weight: 600; }
+.header-user { font-size: 10px; }
+
+/* ── Hero ── */
+.page-intro { padding: clamp(28px,4vh,56px) 0 clamp(20px,2.5vh,38px); }
+.page-intro h1 { font-size: clamp(40px,5vw,74px); font-weight: 600; }
+.intro-copy { font-size: clamp(13px,1.2vw,15px); line-height: 1.55; margin-top: 16px; }
+.page-counter { padding-left: 22px; }
+.page-counter strong { font-size: clamp(44px,5.5vw,62px); }
+
+/* ── Content frame ── */
+.content-frame { padding: clamp(12px,1.8vh,22px) 0 10px; }
+
+/* ── Panels with hover glow ── */
+.panel, .rail, .score-card {
+  border-color: var(--panel-border);
+  background: linear-gradient(145deg, var(--panel-bg), var(--panel-bg-deep));
+  border-radius: var(--radius);
+  box-shadow: 0 4px 20px #01060312;
+  transition: box-shadow var(--transition), border-color var(--transition);
+}
+.panel:hover, .score-card:hover {
+  box-shadow: 0 8px 32px #0106031e;
+  border-color: #345a42;
+}
+
+/* ── Panel title ── */
+.panel-title, .rail-title,
+.viva-rail > span, .time-block > span,
+.focus-block > span, .score-card > span {
+  font-size: 10px; font-weight: 500; color: var(--muted);
+}
+
+/* ── Buttons ── */
+.lime-button {
+  min-height: 42px; border-radius: var(--radius);
+  transition: filter var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+.lime-button:hover:not(:disabled) {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px #c9f56730;
+}
+.lime-button:active:not(:disabled) { transform: translateY(0); }
+
+/* ── Inputs ── */
+.rail input, .source-url input,
+.login-card input[type=email],
+.login-card input[type=password] {
+  border-color: #2e4e3c;
+  border-radius: var(--radius);
+  min-height: 40px;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.rail input:focus, .source-url input:focus,
+.login-card input:focus {
+  border-color: var(--lime);
+  box-shadow: 0 0 0 3px #c9f56718;
+  outline: none;
+}
+
+/* ── Domain select ── */
+select {
+  background: var(--panel-bg-deep);
+  border: 1px solid #2e4e3c;
+  border-radius: var(--radius);
+  color: var(--text);
+  transition: border-color var(--transition);
+}
+select:focus { border-color: var(--lime); outline: none; }
+
+/* ── Dropzone ── */
+.dropzone {
+  min-height: clamp(100px, 15vh, 148px);
+  padding: clamp(20px, 2.5vw, 32px);
+  border-radius: var(--radius);
+  border-color: #4a6a56;
+  transition: border-color var(--transition), background var(--transition);
+}
+.dropzone:hover { border-color: var(--lime); background: #c9f5670a; }
+
+/* ── File list ── */
+.file-list { max-height: clamp(64px, 9vh, 100px); }
+.file-list div {
+  border-radius: var(--radius);
+  transition: background var(--transition);
+}
+.file-list div:hover { background: #1a3224; }
+
+/* ── Source panel layout ── */
+.source-panel { max-width: 680px; }
+.split-layout {
+  max-width: 1020px;
+  grid-template-columns: clamp(210px, 22%, 290px) minmax(0,1fr);
+  gap: 18px;
+}
+
+/* ── Prep ── */
+.prep-grid { max-width: 1020px; gap: 18px; }
+.status-panel, .plan-panel { min-height: 0; }
+.status-item { margin-top: clamp(16px, 2vh, 24px); }
+.status-check { flex: 0 0 26px; }
+.knowledge-box { border-left-width: 2px; }
+.plan-panel .lime-button { margin-top: 12px; }
+
+/* ── Viva ── */
+.viva-layout { max-width: 1140px; gap: 18px; }
+.question-panel { min-height: 0; }
+.examiner-avatar {
+  width: 66px; height: 66px;
+  margin: clamp(22px,3vh,38px) 0 clamp(14px,2vh,24px);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.examiner-avatar:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 24px #c9f56730;
+}
+.question-panel h2 { font-size: clamp(24px, 3vw, 44px); max-width: 800px; }
+.viva-controls {
+  background: #0b1a12;
+  padding-top: 16px;
+  transition: background var(--transition);
+}
+.record-button { border-radius: var(--radius); min-height: 48px; }
+.round-button { border-radius: var(--radius); transition: background var(--transition); }
+.round-button:hover { background: #1e3828; }
+
+/* ── Transcript ── */
+.transcript-panel { max-width: 920px; }
+.transcript-body { padding: 4px 8px; }
+.transcript-turn {
+  padding: 4px 20px 12px; margin: 18px 0;
+  transition: border-color var(--transition);
+}
+.transcript-turn:hover { border-color: #4a6e55; }
+.transcript-turn.candidate:hover { border-color: #f2a26680; }
+.transcript-turn p { font-size: clamp(13px,1.1vw,15px); max-width: 740px; }
+
+/* ── Evaluation ── */
+.evaluation-grid { max-width: 1140px; gap: 18px; }
+.score-card { min-height: 0; }
+.score-card > strong { font-size: clamp(56px,7vw,84px); }
+.breakdown, .evidence-card { min-height: 0; }
+.score-row { margin: clamp(14px,1.8vh,22px) 0; }
+.evidence-card { grid-column: span 2; }
+
+/* ── Score bar animation ── */
+.score-row i { overflow: hidden; }
+.score-row b {
+  display: block; height: 100%;
+  background: var(--lime);
+  animation: growBar 0.8s cubic-bezier(0.4,0,0.2,1) both;
+  transform-origin: left;
+}
+@keyframes growBar {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* ── Footer ── */
+.app-footer { font-size: 10px; }
+.app-footer button {
+  min-height: 32px; border-radius: var(--radius);
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+.app-footer button:last-child:hover:not(:disabled) { background: #c9f5671a; }
+
+/* ── Login ── */
+.login-shell { padding: clamp(14px,2vh,20px) clamp(16px,3.5vw,56px); }
+.login-grid { max-width: 1120px; }
+.login-card { border-radius: var(--radius); padding: clamp(20px,2.5vw,28px); }
+.login-card > .lime-button { min-height: 44px; }
+.github-login { border-radius: var(--radius); min-height: 42px; }
+
+/* ── Responsive ── */
+@media (max-height: 850px) and (min-width: 561px) {
+  .app-shell { grid-template-rows: 34px auto minmax(0,1fr) 30px; }
+  .page-intro { padding: 20px 0 16px; }
+  .page-intro h1 { font-size: clamp(34px,4.5vw,58px); }
+  .content-frame { padding: 10px 0 6px; }
+  .source-panel, .rail, .plan-panel, .status-panel,
+  .question-panel, .breakdown, .evidence-card,
+  .transcript-panel { padding: 14px; }
+  .dropzone { min-height: 90px; padding: 14px; }
+  .status-item { margin-top: 10px; }
+  .examiner-avatar { margin: 14px 0 10px; }
+  .score-row { margin: 10px 0; }
+}
+
+@media (max-width: 850px) {
+  .step-nav button { padding-inline: 8px; }
+  .split-layout, .prep-grid, .viva-layout, .evaluation-grid { gap: 12px; }
+  .content-frame { padding-top: 12px; }
+}
+
+@media (max-width: 560px) {
+  .app-shell { padding: 10px 14px; grid-template-rows: auto auto minmax(0,1fr) 30px; }
+  .page-intro { padding: 22px 0 14px; }
+  .page-intro h1 { font-size: 40px; }
+  .content-frame { padding: 8px 0; }
+  .step-nav { gap: 0; }
+  .step-nav button { padding: 0 6px; font-size: 9px; }
+  .page-counter strong { font-size: 40px; }
+  .app-footer { min-height: 30px; }
+  .evidence-card { grid-column: auto; }
+  .question-panel { min-height: 0; }
+  .viva-controls { left: 14px; right: 14px; }
+}
